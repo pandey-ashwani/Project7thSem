@@ -47,19 +47,37 @@ import PatientProfileView from './pages/patient/PatientProfile';
 
 const AppLayout = () => {
   const { user } = useAuth();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [desktopSidebarCollapsed, setDesktopSidebarCollapsed] = useState(false);
+
+  const handleToggleSidebar = () => {
+    if (window.innerWidth <= 900) {
+      setMobileSidebarOpen((prev) => !prev);
+    } else {
+      setDesktopSidebarCollapsed((prev) => !prev);
+    }
+  };
+
+  const handleCloseSidebar = () => {
+    if (window.innerWidth <= 900) {
+      setMobileSidebarOpen(false);
+    } else {
+      setDesktopSidebarCollapsed(true);
+    }
+  };
 
   return (
-    <div className="app-container">
+    <div className={`app-container ${user ? 'app-dashboard' : ''}`}>
       {user && (
         <Sidebar
-          isOpen={sidebarOpen}
-          onClose={() => setSidebarOpen(false)}
+          isOpen={mobileSidebarOpen}
+          isCollapsed={desktopSidebarCollapsed}
+          onClose={handleCloseSidebar}
         />
       )}
       <div className="main-content">
-        <Navbar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
-        <main>
+        <Navbar onToggleSidebar={handleToggleSidebar} />
+        <main className={user ? 'dashboard-main-scroll' : 'public-main-scroll'}>
           <Routes>
             {/* Public Landing & Authentication */}
             <Route path="/" element={<Home />} />

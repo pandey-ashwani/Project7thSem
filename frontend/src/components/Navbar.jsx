@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { 
   Building2, 
   User, 
@@ -16,7 +16,6 @@ import {
 const Navbar = ({ onToggleSidebar }) => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleLogout = async () => {
@@ -45,7 +44,8 @@ const Navbar = ({ onToggleSidebar }) => {
     <header className="top-navbar">
       <div className="navbar-brand-wrapper">
         {user && (
-          <button 
+          <button
+            type="button"
             onClick={onToggleSidebar}
             className="navbar-toggle-btn"
             aria-label="Toggle Navigation Menu"
@@ -64,35 +64,36 @@ const Navbar = ({ onToggleSidebar }) => {
         </Link>
       </div>
 
-      {/* Desktop Navigation Links / User Controls */}
-      <div className="navbar-actions-desktop">
-        {user ? (
-          <>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textAlign: 'right' }}>
-              <div>
-                <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--slate-900)' }}>
-                  {user.name}
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '2px' }}>
-                  {getRoleBadge(user.role)}
-                </div>
+      {/* Authenticated User Controls (always visible across desktop, tablet & mobile) or Public Actions */}
+      {user ? (
+        <div className="navbar-user-controls">
+          <div className="navbar-user-meta">
+            <div className="navbar-user-info">
+              <div className="navbar-user-name">
+                {user.name}
               </div>
-              <div className="navbar-avatar">
-                {user.name?.charAt(0).toUpperCase()}
+              <div className="navbar-role-row">
+                {getRoleBadge(user.role)}
               </div>
             </div>
+            <div className="navbar-avatar">
+              {user.name?.charAt(0).toUpperCase()}
+            </div>
+          </div>
 
-            <button 
-              onClick={handleLogout}
-              className="btn btn-secondary"
-              style={{ padding: '0.5rem 1rem', fontSize: '0.85rem' }}
-              title="Logout"
-            >
-              <LogOut size={16} />
-              <span>Sign Out</span>
-            </button>
-          </>
-        ) : (
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="btn btn-secondary navbar-signout-btn"
+            title="Sign Out"
+            aria-label="Sign Out"
+          >
+            <LogOut size={16} />
+            <span className="navbar-signout-label">Sign Out</span>
+          </button>
+        </div>
+      ) : (
+        <div className="navbar-actions-desktop">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <Link to="/login-patient" className="btn btn-secondary" style={{ padding: '0.5rem 1.15rem' }}>
               Patient Portal
@@ -101,8 +102,8 @@ const Navbar = ({ onToggleSidebar }) => {
               Hospital Login
             </Link>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Mobile Hamburger Button (when logged out or on small screens) */}
       {!user && (

@@ -14,6 +14,14 @@ const appointmentSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    symptoms: [{
+        type: String,
+        trim: true
+    }],
+    diagnosisConfirmed: {
+        type: Boolean,
+        default: false
+    },
     appointmentDate: {
         type: Date,
         required: true
@@ -41,6 +49,14 @@ const consultationSchema = new mongoose.Schema({
     disease: {
         type: String,
         required: true
+    },
+    symptoms: [{
+        type: String,
+        trim: true
+    }],
+    diagnosisConfirmed: {
+        type: Boolean,
+        default: false
     },
     doctor: {
         type: mongoose.Schema.Types.ObjectId,
@@ -93,6 +109,34 @@ const patientSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    symptoms: [{
+        type: String,
+        trim: true
+    }],
+    diagnosisConfirmed: {
+        type: Boolean,
+        default: false
+    },
+    visitDate: {
+        type: Date
+    },
+    village: {
+        type: String,
+        trim: true
+    },
+    community: {
+        type: String,
+        trim: true
+    },
+    country: {
+        type: String,
+        trim: true,
+        default: 'India'
+    },
+    coordinates: {
+        lat: { type: Number },
+        lng: { type: Number }
+    },
     district: {
         type: String,
         required: true
@@ -135,6 +179,11 @@ const patientSchema = new mongoose.Schema({
         assignedAt: { type: Date }
     }
 }, { timestamps: true });
+
+patientSchema.index({ createdAt: -1 });
+patientSchema.index({ updatedAt: -1 });
+patientSchema.index({ district: 1, hospital: 1 });
+patientSchema.index({ state: 1, district: 1 });
 
 patientSchema.plugin(passportLocalMongoose);
 module.exports = mongoose.model("Patient", patientSchema);

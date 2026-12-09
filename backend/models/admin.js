@@ -26,6 +26,23 @@ const adminSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    village: {
+        type: String,
+        trim: true
+    },
+    community: {
+        type: String,
+        trim: true
+    },
+    country: {
+        type: String,
+        trim: true,
+        default: 'India'
+    },
+    coordinates: {
+        lat: { type: Number },
+        lng: { type: Number }
+    },
     role: { 
         type: String, 
         default: 'admin',

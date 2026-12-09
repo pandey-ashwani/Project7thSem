@@ -11,18 +11,40 @@ const EmptyState = ({
   action = null
 }) => {
   return (
-    <div className="card-modern p-5 text-center d-flex flex-column align-items-center justify-content-center">
+    <div
+      className="card-modern"
+      style={{
+        padding: '2.5rem 1.5rem',
+        textAlign: 'center',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: '0.65rem'
+      }}
+    >
       <div
-        className="rounded-circle d-flex align-items-center justify-content-center mb-3 text-primary"
-        style={{ width: '64px', height: '64px', backgroundColor: '#eff6ff' }}
+        style={{
+          width: '56px',
+          height: '56px',
+          borderRadius: '50%',
+          backgroundColor: '#eff6ff',
+          color: 'var(--primary)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          marginBottom: '0.25rem'
+        }}
       >
-        <Icon size={32} />
+        <Icon size={28} />
       </div>
-      <h3 className="fs-5 fw-bold text-dark mb-1">{title}</h3>
-      <p className="text-muted fs-7 mb-3" style={{ maxWidth: '420px' }}>
+      <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--slate-900)', margin: 0 }}>
+        {title}
+      </h3>
+      <p style={{ color: 'var(--slate-500)', fontSize: '0.86rem', margin: 0, maxWidth: '440px' }}>
         {description}
       </p>
-      {action && <div>{action}</div>}
+      {action && <div style={{ marginTop: '0.5rem' }}>{action}</div>}
     </div>
   );
 };

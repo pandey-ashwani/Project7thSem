@@ -44,6 +44,62 @@ export const superAdminApi = {
   getProfile: async () => {
     const res = await api.get('/superadmin/profile');
     return res.data;
+  },
+
+  // Centralized Disease Trend Detection & Early Warning APIs
+  getTrendsOverview: async (params = {}) => {
+    const res = await api.get('/superadmin/trends/overview', { params });
+    return res.data;
+  },
+
+  getDiseaseTrends: async (params = {}) => {
+    const res = await api.get('/superadmin/trends/diseases', { params });
+    return res.data;
+  },
+
+  getSymptomTrends: async (params = {}) => {
+    const res = await api.get('/superadmin/trends/symptoms', { params });
+    return res.data;
+  },
+
+  getHospitalComparisons: async (params = {}) => {
+    const res = await api.get('/superadmin/trends/hospitals', { params });
+    return res.data;
+  },
+
+  getCommunityTrends: async (params = {}) => {
+    const res = await api.get('/superadmin/trends/communities', { params });
+    return res.data;
+  },
+
+  getGeographicalTrends: async (params = {}) => {
+    const res = await api.get('/superadmin/trends/geographical', { params });
+    return res.data;
+  },
+
+  getTrendForecast: async (params = {}) => {
+    const res = await api.get('/superadmin/trends/forecast', { params });
+    return res.data;
+  },
+
+  getTrendAlerts: async (params = {}) => {
+    const res = await api.get('/superadmin/trends/alerts', { params });
+    return res.data;
+  },
+
+  getTrendAlertById: async (id) => {
+    const res = await api.get(`/superadmin/trends/alerts/${id}`);
+    return res.data;
+  },
+
+  updateTrendAlertStatus: async (id, payload) => {
+    const res = await api.patch(`/superadmin/trends/alerts/${id}/status`, payload);
+    return res.data;
+  },
+
+  triggerTrendAnalysis: async (force = true) => {
+    const res = await api.post('/superadmin/trends/analyze', { force });
+    return res.data;
   }
 };
 

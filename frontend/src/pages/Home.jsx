@@ -9,7 +9,6 @@ import {
   Activity,
   ArrowRight,
   TrendingUp,
-  CheckCircle2,
   HeartHandshake,
   Sparkles
 } from 'lucide-react';
@@ -369,112 +368,84 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Cross-State Early Symptom Detection Showcase */}
-      <section style={{
-        background: '#fff',
-        borderRadius: 'var(--radius-xl)',
-        border: '1px solid var(--slate-200)',
-        padding: 'clamp(1.5rem, 4vw, 3.5rem)',
-        marginBottom: '3rem',
-        boxShadow: 'var(--shadow-sm)'
-      }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '2.5rem', alignItems: 'center' }}>
+      {/* Site Footer */}
+      <footer
+        style={{
+          background: '#0f172a',
+          color: '#cbd5e1',
+          borderRadius: 'var(--radius-xl)',
+          padding: 'clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 2.5rem)',
+          marginTop: '1rem',
+          marginBottom: '1.5rem',
+          border: '1px solid #1e293b'
+        }}
+      >
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+            gap: '2rem',
+            paddingBottom: '1.75rem',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.1)'
+          }}
+        >
+          {/* Brand Summary */}
           <div>
-            <div style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              color: 'var(--primary)',
-              fontWeight: 700,
-              fontSize: '0.825rem',
-              textTransform: 'uppercase',
-              letterSpacing: '0.05em',
-              marginBottom: '0.75rem'
-            }}>
-              <Activity size={17} /> Public Health Breakthrough
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.75rem' }}>
+              <div className="navbar-logo-icon">
+                <Activity size={19} />
+              </div>
+              <span style={{ fontWeight: 800, fontSize: '1.15rem', color: '#ffffff' }}>
+                Swasthya<span style={{ color: '#38bdf8' }}>Sankalp</span>
+              </span>
             </div>
-            <h2 style={{ fontSize: 'clamp(1.5rem, 3.5vw, 2.2rem)', fontWeight: 800, color: 'var(--slate-900)', lineHeight: 1.25, marginBottom: '1rem' }}>
-              Real-Time Cross-District Symptom Spike Detection
-            </h2>
-            <p style={{ color: 'var(--slate-600)', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-              As patient data flows securely from hospitals across districts and states, SwasthyaSankalp's real-time aggregation engine flags emerging symptom surges before they become epidemic outbreaks.
+            <p style={{ fontSize: '0.84rem', lineHeight: 1.6, color: '#94a3b8', margin: 0 }}>
+              Centralized healthcare network connecting hospitals, doctors, citizens, and public health authorities for unified clinical care and early disease trend monitoring.
             </p>
+          </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                <CheckCircle2 size={18} color="var(--success)" style={{ marginTop: '2px', flexShrink: 0 }} />
-                <span style={{ fontSize: '0.9rem', color: 'var(--slate-700)' }}>
-                  <strong>District-wise Hotspot Mapping:</strong> Immediate alerts when a specific symptom increases in any hospital cluster.
-                </span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                <CheckCircle2 size={18} color="var(--success)" style={{ marginTop: '2px', flexShrink: 0 }} />
-                <span style={{ fontSize: '0.9rem', color: 'var(--slate-700)' }}>
-                  <strong>Policy Formulation in Minutes:</strong> State health authorities can enact localized containment policies and allocate critical medical supplies.
-                </span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                <CheckCircle2 size={18} color="var(--success)" style={{ marginTop: '2px', flexShrink: 0 }} />
-                <span style={{ fontSize: '0.9rem', color: 'var(--slate-700)' }}>
-                  <strong>Zero Data Duplication:</strong> Aadhaar indexing ensures one citizen has one authoritative medical timeline everywhere.
-                </span>
-              </div>
+          {/* Access Portals */}
+          <div>
+            <h4 style={{ fontSize: '0.82rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#ffffff', marginBottom: '0.85rem' }}>
+              Access Portals
+            </h4>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.86rem' }}>
+              <Link to="/login-patient" style={{ color: '#cbd5e1' }}>Citizen / Patient Portal</Link>
+              <Link to="/login-admin" style={{ color: '#cbd5e1' }}>Hospital Admin Portal</Link>
+              <Link to="/login-doctor" style={{ color: '#cbd5e1' }}>Doctor Workspace</Link>
+              <Link to="/superadmin-login" style={{ color: '#cbd5e1' }}>State SuperAdmin Authority</Link>
             </div>
           </div>
 
-          <div style={{
-            background: 'var(--slate-900)',
-            borderRadius: 'var(--radius-lg)',
-            padding: 'clamp(1.25rem, 3vw, 2rem)',
-            color: '#fff',
-            boxShadow: 'var(--shadow-lg)'
-          }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem', borderBottom: '1px solid var(--slate-800)', paddingBottom: '0.75rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Activity size={18} color="#38bdf8" />
-                <span style={{ fontWeight: 700, fontSize: '0.95rem' }}>Live Symptom Radar (Surveillance)</span>
-              </div>
-              <span className="badge badge-danger">Live Alert</span>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
-              <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.825rem', marginBottom: '0.35rem' }}>
-                  <span>Viral Fever / Dengue Symptoms</span>
-                  <span style={{ color: '#f87171', fontWeight: 700 }}>+34% (Lucknow District)</span>
-                </div>
-                <div style={{ height: '8px', background: 'var(--slate-800)', borderRadius: '9999px', overflow: 'hidden' }}>
-                  <div style={{ width: '78%', height: '100%', background: 'linear-gradient(90deg, #f59e0b, #ef4444)', borderRadius: '9999px' }} />
-                </div>
-              </div>
-
-              <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.825rem', marginBottom: '0.35rem' }}>
-                  <span>Respiratory Infection / Asthma</span>
-                  <span style={{ color: '#38bdf8', fontWeight: 700 }}>Stable (Kanpur District)</span>
-                </div>
-                <div style={{ height: '8px', background: 'var(--slate-800)', borderRadius: '9999px', overflow: 'hidden' }}>
-                  <div style={{ width: '45%', height: '100%', background: 'linear-gradient(90deg, #0284c7, #38bdf8)', borderRadius: '9999px' }} />
-                </div>
-              </div>
-
-              <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.825rem', marginBottom: '0.35rem' }}>
-                  <span>Gastroenteritis / Water-borne</span>
-                  <span style={{ color: '#34d399', fontWeight: 700 }}>-12% (Varanasi District)</span>
-                </div>
-                <div style={{ height: '8px', background: 'var(--slate-800)', borderRadius: '9999px', overflow: 'hidden' }}>
-                  <div style={{ width: '28%', height: '100%', background: 'linear-gradient(90deg, #0d9488, #34d399)', borderRadius: '9999px' }} />
-                </div>
-              </div>
-            </div>
-
-            <div style={{ marginTop: '1.5rem', padding: '0.85rem', background: 'rgba(255, 255, 255, 0.05)', borderRadius: '8px', fontSize: '0.78rem', color: 'var(--slate-400)' }}>
-              &bull; Surveillance Model: Cross-referencing 10,000+ daily OPD triage entries against regional demographic baselines.
+          {/* Onboarding */}
+          <div>
+            <h4 style={{ fontSize: '0.82rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#ffffff', marginBottom: '0.85rem' }}>
+              Onboarding
+            </h4>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.86rem' }}>
+              <Link to="/patient-signup" style={{ color: '#cbd5e1' }}>Citizen Health Registration</Link>
+              <Link to="/register-admin" style={{ color: '#cbd5e1' }}>Register Hospital Facility</Link>
+              <Link to="/superadmin-signup" style={{ color: '#cbd5e1' }}>State Authority Registration</Link>
             </div>
           </div>
         </div>
-      </section>
+
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '0.75rem',
+            paddingTop: '1.25rem',
+            fontSize: '0.8rem',
+            color: '#94a3b8'
+          }}
+        >
+          <span>&copy; {new Date().getFullYear()} SwasthyaSankalp &bull; Centralized Healthcare Management System</span>
+          <span>Aadhaar-Indexed Unified Health Network</span>
+        </div>
+      </footer>
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -19,8 +19,21 @@ import {
   X
 } from 'lucide-react';
 
-const Sidebar = ({ isOpen, onClose }) => {
+const Sidebar = ({ isOpen, isCollapsed = false, onClose }) => {
   const { user } = useAuth();
+
+  // Escape-key support to close mobile drawer cleanly
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && window.innerWidth <= 900) {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!user) return null;
 
   const role = user.role;
@@ -78,7 +91,10 @@ const Sidebar = ({ isOpen, onClose }) => {
       {/* Mobile backdrop overlay */}
       {isOpen && <div className="sidebar-backdrop" onClick={onClose} />}
 
-      <aside className={`sidebar ${isOpen ? 'open' : ''}`}>
+      <aside
+        className={`sidebar ${isOpen ? 'open' : ''} ${isCollapsed ? 'collapsed' : ''}`}
+        aria-label="Sidebar Navigation"
+      >
         <div className="sidebar-header">
           <div className="sidebar-brand-icon">
             <Activity size={22} />
@@ -92,6 +108,7 @@ const Sidebar = ({ isOpen, onClose }) => {
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
             style={{ color: 'var(--slate-400)', padding: '0.25rem', display: 'flex' }}
             aria-label="Close Sidebar"
@@ -110,7 +127,9 @@ const Sidebar = ({ isOpen, onClose }) => {
               <NavLink
                 key={link.to}
                 to={link.to}
-                onClick={onClose}
+                onClick={() => {
+                  if (window.innerWidth <= 900) onClose();
+                }}
                 className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
               >
                 <Icon size={18} />

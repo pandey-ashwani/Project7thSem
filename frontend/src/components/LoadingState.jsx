@@ -1,15 +1,31 @@
 import React from 'react';
+import { Loader2 } from 'lucide-react';
 
 /**
  * Reusable Loading State Component
  */
 const LoadingState = ({ message = 'Loading records...' }) => {
   return (
-    <div className="card-modern p-5 text-center d-flex flex-column align-items-center justify-content-center">
-      <div className="spinner-border text-primary mb-3" style={{ width: '2.5rem', height: '2.5rem' }} role="status">
-        <span className="visually-hidden">Loading...</span>
-      </div>
-      <p className="text-muted fw-medium fs-7 mb-0">{message}</p>
+    <div
+      className="card-modern"
+      style={{
+        padding: '2.5rem 1.5rem',
+        textAlign: 'center',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: '0.85rem'
+      }}
+    >
+      <Loader2
+        size={34}
+        color="var(--primary)"
+        style={{ animation: 'spin 0.9s linear infinite' }}
+      />
+      <p style={{ color: 'var(--slate-500)', fontWeight: 500, fontSize: '0.88rem', margin: 0 }}>
+        {message}
+      </p>
     </div>
   );
 };
