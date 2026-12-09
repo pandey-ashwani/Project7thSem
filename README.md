@@ -119,28 +119,6 @@ SwasthyaSankalp/
 └── README.md
 ```
 
----
-
-## 🚀 How to Run
-
-Open two terminal tabs:
-
-### Terminal 1 — Backend:
-```powershell
-cd backend
-npm run dev
-```
-* **Backend API Base**: [http://localhost:8080/api](http://localhost:8080/api)
-* **Health Check**: [http://localhost:8080/api/health](http://localhost:8080/api/health)
-
-### Terminal 2 — Frontend:
-```powershell
-cd frontend
-npm run dev
-```
-* **Frontend App**: [http://localhost:5173](http://localhost:5173)
-
----
 
 ## 🔒 Authentication & Role Security
 
